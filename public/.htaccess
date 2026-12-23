@@ -1,0 +1,60 @@
+# Security headers for michadasis.com
+<IfModule mod_headers.c>
+    # "always" applies these to error responses too (404, 403), not just 2xx
+    # Prevents browsers from guessing content types away from what's declared
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Tells browsers to only send full referrer info to same-origin requests
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Forces HTTPS for future visits, with a 1 year expiry.
+    # Drop includeSubDomains if a subdomain without a valid cert is ever likely,
+    # browsers will refuse to load it for a year after their last visit here.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    # Restricts where scripts/styles/images/etc can load from.
+    # script-src needs 'unsafe-inline' for Next.js's own hydration scripts.
+    # A static export has no server to inject per-request nonces, so this
+    # is the standard, accepted tradeoff for this deployment style.
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+    # Denies browser APIs the site never uses
+    Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=()"
+
+    # Removes PHP's version banner. Note that the Server header cannot be
+    # removed from .htaccess at all, Apache adds it after mod_headers runs.
+    # That needs ServerTokens Prod in the main server config.
+    Header always unset X-Powered-By
+</IfModule>
+
+# Removes Apache's version footer from its own error pages
+ServerSignature Off
+
+# Serves the Next.js 404 page instead of Apache's default
+ErrorDocument 404 /404.html
+
+# Reject any HTTP method except the ones a static site actually needs.
+# This works at the access-control layer, unlike a mod_rewrite-based
+# block, which Apache bypasses for method-level checks on static files.
+# POST can be dropped if no form is ever added, the PHP API is read only.
+<LimitExcept GET POST HEAD>
+    Require all denied
+</LimitExcept>
+
+# The deploy action's manifest, lists every file and its hash
+<FilesMatch "^\.ftp-deploy-sync-state\.json$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    # HTML must revalidate, otherwise an FTP deploy lands but visitors
+    # keep seeing the previous build from their local cache
+    <FilesMatch "\.html$">
+        Header always set Cache-Control "no-cache"
+    </FilesMatch>
+
+    # Next.js build assets carry a content hash in the filename, so a
+    # given URL never changes content and can be cached indefinitely
+    SetEnvIf Request_URI "^/_next/static/" IMMUTABLE_ASSET
+    Header always set Cache-Control "public, max-age=31536000, immutable" env=IMMUTABLE_ASSET
+</IfModule>
