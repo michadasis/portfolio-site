@@ -66,7 +66,7 @@ INSERT INTO projects (name, icon, short_desc, detailed_desc, images, github_link
   '/picons/uowm-companion.png',
   'A native app that puts announcements, schedules, the restaurant menu and grades in one place for all 22 departments of the University of Western Macedonia.',
   'A React Native and Expo app with its own TypeScript backend, currently in development. The backend reads each department''s announcements, exam schedules and timetables, even when they are published as PDF, Word or Excel files, and the app shows them as real screens instead of sending you to the university''s websites. Students can sign in to Universis through the university''s own login page to see their grades and declared courses, and that data stays on their device. It is an unofficial hobby project.',
-  '[]',
+  '["/pimages/uowm-companion-1.jpg","/pimages/uowm-companion-2.jpg","/pimages/uowm-companion-3.jpg","/pimages/uowm-companion-4.jpg"]',
   '[{"label":"View on GitHub","url":"https://github.com/michadasis/uowm-companion"}]',
   2
 ),
