@@ -1,0 +1,18 @@
+# Block direct browser access to config.php.
+# It's only ever loaded server-side via require_once from db.php,
+# so there's no legitimate reason for it to be requested directly.
+<Files "config.php">
+    Require all denied
+</Files>
+
+# Same for config.example.php — no functional risk since it holds
+# placeholder values, but no reason to serve it publicly either.
+<Files "config.example.php">
+    Require all denied
+</Files>
+
+
+# Run PHP through the PHP Selector version, the server default (8.5) has no PDO.
+<FilesMatch "\.php$">
+    SetHandler application/x-httpd-lsphp
+</FilesMatch>
