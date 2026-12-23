@@ -1,33 +1,83 @@
 -- SKILLS
 INSERT INTO skills (category, item, sort_order) VALUES
-('languages', 'TypeScript', 1), ('languages', 'JavaScript', 2), ('languages', 'Python', 3),
-('languages', 'Java', 4), ('languages', 'C', 5), ('languages', 'C++', 6), ('languages', 'Bash', 7),
-('frontend', 'React', 1), ('frontend', 'Next.js', 2), ('frontend', 'React Native', 3),
-('frontend', 'Expo', 4), ('frontend', 'Tailwind CSS', 5), ('frontend', 'Framer Motion', 6),
-('backend', 'Node.js', 1), ('backend', 'Express.js', 2), ('backend', 'FastAPI', 3),
-('backend', 'Prisma ORM', 4), ('backend', 'MySQL', 5), ('backend', 'MongoDB', 6), ('backend', 'JWT / RBAC', 7),
-('tools', 'Git', 1), ('tools', 'GitHub', 2), ('tools', 'GitLab', 3), ('tools', 'Electron', 4),
-('tools', 'Qt6', 5), ('tools', 'Vercel', 6), ('tools', 'Linux', 7), ('tools', 'Raspberry Pi', 8);
+('languages', 'TypeScript', 1),
+('languages', 'JavaScript', 2),
+('languages', 'Python', 3),
+('languages', 'Kotlin', 4),
+('languages', 'Swift', 5),
+('languages', 'Java', 6),
+('languages', 'Go', 7),
+('languages', 'C++', 8),
+('languages', 'C', 9),
+('languages', 'PHP', 10),
+('languages', 'Bash', 11),
+('frontend', 'React', 1),
+('frontend', 'Next.js', 2),
+('frontend', 'Angular', 3),
+('frontend', 'Astro', 4),
+('frontend', 'Tailwind CSS', 5),
+('frontend', 'Framer Motion', 6),
+('frontend', 'Vite', 7),
+('frontend', 'Three.js', 8),
+('mobile', 'Jetpack Compose', 1),
+('mobile', 'SwiftUI', 2),
+('mobile', 'React Native', 3),
+('mobile', 'Expo', 4),
+('backend', 'Node.js', 1),
+('backend', 'Express.js', 2),
+('backend', 'FastAPI', 3),
+('backend', 'Prisma ORM', 4),
+('backend', 'JWT / RBAC', 5),
+('backend', 'Discord.js', 6),
+('databases', 'MySQL / MariaDB', 1),
+('databases', 'PostgreSQL', 2),
+('databases', 'pgvector', 3),
+('databases', 'MongoDB', 4),
+('databases', 'Supabase', 5),
+('databases', 'Redis', 6),
+('databases', 'SQLite', 7),
+('tools', 'Git', 1),
+('tools', 'GitHub', 2),
+('tools', 'GitHub Actions', 3),
+('tools', 'GitLab', 4),
+('tools', 'Docker', 5),
+('tools', 'Vercel', 6),
+('tools', 'Linux', 7),
+('tools', 'Debian packaging', 8),
+('tools', 'Cron jobs', 9),
+('tools', 'Qt6', 10),
+('tools', 'Electron', 11),
+('tools', 'Puppeteer', 12),
+('tools', 'Raspberry Pi', 13);
 
 -- PROJECTS
 INSERT INTO projects (name, icon, short_desc, detailed_desc, images, github_links, sort_order) VALUES
 (
-  'UoWM Restaurant Menu App',
-  '/picons/uowm-app.png',
-  'An app developed for the University of Western Macedonia''s students to access the weekly menu in a clean and simple way.',
-  'A React Native app that puts the university restaurant''s weekly menu on your phone. It figures out on its own which week of the menu cycle you''re in, opens straight to today''s lunch and dinner, and lets you swipe through the week or jump to any day from a calendar. It has Android home screen widgets, dark and light mode, Greek and English, an offline cache of the menu from Supabase, update notifications through GitHub releases, and a suggestions tab where anyone can post and vote on ideas without an account.',
-  '["/pimages/Home-Dark.jpg","/pimages/Home-Light.jpg","/pimages/Calendar-Dark.jpg","/pimages/Calendar-Light.jpg"]',
-  '[{"label":"View on GitHub","url":"https://github.com/michadasis/generic-restaurant-app"}]',
+  'Kastoria City Buses',
+  '/picons/kastoria-buses.png',
+  'An Android and iOS app with every city bus line, stop and timetable in Kastoria, telling you when the next bus leaves from where you are.',
+  'Native Android and iOS apps, made with Kastoria Dev Core and approved by the operator, Astika KTEL Kastorias. The Android app is built with Kotlin and Jetpack Compose, and the iOS port with SwiftUI, sharing the same data, timetable rules and tests. It shows the next departures for any stop with a countdown, keeps your favourite stops on the home screen, and picks the weekday, Saturday or Sunday and holiday timetable on its own, including the moving holidays around Orthodox Easter. It has a map of all 209 stops and 18 lines with live bus positions sent from the drivers'' phones, a "Where do you want to go?" search based on your location, voice announcements, the operator''s announcements, offline timetables, dark and light mode, and Greek and English.',
+  '["/pimages/kastoria-buses-1.jpg","/pimages/kastoria-buses-2.jpg","/pimages/kastoria-buses-3.jpg","/pimages/kastoria-buses-4.jpg"]',
+  '[{"label":"View Android documentation","url":"https://kastoria-dev-core.github.io/astiko-ktel-kastorias-app/","icon":"frontend"},{"label":"View iOS documentation","url":"https://kastoria-dev-core.github.io/astiko-ktel-kastorias-ios/","icon":"frontend"},{"label":"View Android app on GitHub","url":"https://github.com/Kastoria-Dev-Core/astiko-ktel-kastorias-app"},{"label":"View iOS app on GitHub","url":"https://github.com/Kastoria-Dev-Core/astiko-ktel-kastorias-ios"}]',
   1
 ),
 (
-  'Kastoria City Buses',
-  '/picons/kastoria-buses.png',
-  'An Android app with every city bus line, stop and timetable in Kastoria, telling you when the next bus leaves from where you are.',
-  'A native Android app built with Kotlin and Jetpack Compose, made with Kastoria Dev Core and approved by the operator, Astika KTEL Kastorias. It shows the next departures for any stop with a countdown, keeps your favourite stops on the home screen, and picks the weekday, Saturday or Sunday and holiday timetable on its own, including the moving holidays around Orthodox Easter. It has a map of all 209 stops and 18 lines with live bus positions sent from the drivers'' phones, a "Where do you want to go?" search based on your location, voice announcements, the operator''s announcements, offline timetables, dark and light mode, and Greek and English.',
-  '["/pimages/kastoria-buses-1.jpg","/pimages/kastoria-buses-2.jpg","/pimages/kastoria-buses-3.jpg","/pimages/kastoria-buses-4.jpg"]',
-  '[{"label":"View documentation","url":"https://kastoria-dev-core.github.io/astiko-ktel-kastorias-app/","icon":"frontend"},{"label":"View on GitHub","url":"https://github.com/Kastoria-Dev-Core/astiko-ktel-kastorias-app"}]',
+  'UoWM Companion',
+  '/picons/uowm-companion.png',
+  'A native app that puts announcements, schedules, the restaurant menu and grades in one place for all 22 departments of the University of Western Macedonia.',
+  'A React Native and Expo app with its own TypeScript backend, currently in development. The backend reads each department''s announcements, exam schedules and timetables, even when they are published as PDF, Word or Excel files, and the app shows them as real screens instead of sending you to the university''s websites. Students can sign in to Universis through the university''s own login page to see their grades and declared courses, and that data stays on their device. It is an unofficial hobby project.',
+  '[]',
+  '[{"label":"View on GitHub","url":"https://github.com/michadasis/uowm-companion"}]',
   2
+),
+(
+  'TaxAssist GR',
+  '/picons/taxassist.png',
+  'An AI assistant that answers questions about Greek taxation and cites the tax codes behind every answer.',
+  'A RAG assistant built with Angular, FastAPI and PostgreSQL with pgvector. It searches the official Greek tax codes and AADE''s FAQs by both meaning and exact words, streams its answers and links each source to the official PDF. Every amount, like income tax, VAT or inheritance tax, is calculated by tested Python tools instead of the model. It is checked against a set of 35 evaluation questions, and it runs locally with Docker Compose.',
+  '["/pimages/taxassist-1.jpg","/pimages/taxassist-2.jpg","/pimages/taxassist-3.jpg"]',
+  '[{"label":"View live site","url":"https://taxassist-gr.vercel.app/","icon":"globe"},{"label":"View on GitHub","url":"https://github.com/michadasis/taxassist-gr"}]',
+  3
 ),
 (
   'UniOS',
@@ -36,7 +86,7 @@ INSERT INTO projects (name, icon, short_desc, detailed_desc, images, github_link
   'UniOS is a custom Linux distribution made by a student open source community, together with a set of apps that ship with it: UniBackpack, UniDesk, UniNews and an update notifier. I worked on the ISO build and provisioning scripts, UniDesk, the landing page and the documentation.',
   '["/pimages/unios.jpg"]',
   '[{"label":"View live site","url":"https://unios-project.eu/","icon":"globe"},{"label":"View documentation","url":"https://open-source-uom.github.io/UniOS-docs/","icon":"frontend"},{"label":"View on GitHub","url":"https://github.com/open-source-uom/unios-iso"}]',
-  3
+  4
 ),
 (
   'UniBackpack',
@@ -45,7 +95,7 @@ INSERT INTO projects (name, icon, short_desc, detailed_desc, images, github_link
   'A lightweight C++ and Qt6 application that automates the installation of the software and development tools students need for their courses. You pick your university and department, it detects the distribution''s package manager (apt or pacman) and installs the whole toolchain for you. It ships as part of UniOS.',
   '[]',
   '[{"label":"View on GitHub","url":"https://github.com/open-source-uom/UniBackpack"}]',
-  4
+  5
 ),
 (
   'StaffOS',
@@ -54,7 +104,16 @@ INSERT INTO projects (name, icon, short_desc, detailed_desc, images, github_link
   'StaffOS is a full stack staff management platform built with Next.js 16, Prisma, and PostgreSQL, deployed on Vercel. It covers the whole employee lifecycle: registration and approval, task tracking, attendance, leave requests, payroll configuration, direct messaging with live presence, performance reports and Excel/PDF exports, all behind a role based access system with Admin, Manager and Staff roles. It also has two factor authentication, audit logs, email announcements and a weekly digest email.',
   '["/pimages/staffos-1.jpg","/pimages/staffos-2.jpg","/pimages/staffos-3.jpg","/pimages/staffos-4.jpg","/pimages/staffos-5.jpg","/pimages/staffos-6.jpg","/pimages/staffos-7.jpg","/pimages/staffos-8.jpg"]',
   '[{"label":"View live site","url":"https://staffos-chi.vercel.app/","icon":"globe"},{"label":"View documentation","url":"https://github.com/michadasis/staffos/blob/main/README.md","icon":"frontend"},{"label":"View on github","url":"https://github.com/michadasis/staffos"}]',
-  5
+  6
+),
+(
+  'UoWM Restaurant Menu App',
+  '/picons/uowm-app.png',
+  'An app developed for the University of Western Macedonia''s students to access the weekly menu in a clean and simple way.',
+  'A React Native app that puts the university restaurant''s weekly menu on your phone. It figures out on its own which week of the menu cycle you''re in, opens straight to today''s lunch and dinner, and lets you swipe through the week or jump to any day from a calendar. It has Android home screen widgets, dark and light mode, Greek and English, an offline cache of the menu from Supabase, update notifications through GitHub releases, and a suggestions tab where anyone can post and vote on ideas without an account. The menu comes from a pipeline I built in Node.js, which checks the university''s website every day for a new menu PDF, extracts and translates the meals to English, and updates the PostgreSQL database behind the app.',
+  '["/pimages/Home-Dark.jpg","/pimages/Home-Light.jpg","/pimages/Calendar-Dark.jpg","/pimages/Calendar-Light.jpg"]',
+  '[{"label":"View app on GitHub","url":"https://github.com/michadasis/generic-restaurant-app"},{"label":"View pipeline on GitHub","url":"https://github.com/michadasis/uowm-restaurant-schedule-watcher","icon":"backend"}]',
+  7
 ),
 (
   'UoWM Auth Discord Bot',
@@ -63,14 +122,5 @@ INSERT INTO projects (name, icon, short_desc, detailed_desc, images, github_link
   'A Discord bot built with Discord.js & MariaDB. Members verify their institutional @uowm.gr mailbox with a one time code entirely inside Discord and automatically get the student, faculty or staff role, without ever being asked for their university password. It also has rate limiting, guest roles for first year students, moderation commands, message statistics with charts and CSV exports, and an admin panel.',
   '[]',
   '[{"label":"View on GitHub","url":"https://github.com/michadasis/UoWM-Auth-Discord-Bot"}]',
-  6
-),
-(
-  'Blood Alcohol Level Calculator',
-  '/picons/bac.png',
-  'A web based blood alcohol level calculator that estimates blood alcohol concentration',
-  'A full stack web application built with React and Tailwind CSS that allows users to estimate their Blood Alcohol Concentration (BAC) based on gender, weight, number of drinks, drink volume, alcohol percentage, and hours since last drink. The frontend calculates total grams of alcohol consumed and sends the data to a FastAPI backend, which processes the request using the Widmark formula and returns the estimated BAC along with an interpretation level (Sober, Slight Impairment, Impaired, Legally Intoxicated).',
-  '["/pimages/bac-2.jpg","/pimages/bac-1.jpg"]',
-  '[{"label":"View live site","url":"https://alccalc.vercel.app/","icon":"globe"},{"label":"View frontend on github","url":"https://github.com/BM-utils/BAC-Counter-Frontend","icon":"frontend"},{"label":"View backend on github","url":"https://github.com/BM-utils/BAC-counter-backend","icon":"backend"}]',
-  7
+  8
 );
